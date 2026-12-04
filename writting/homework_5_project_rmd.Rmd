@@ -17,6 +17,18 @@ Choice 1: Pick one city in the data. Create a map showing the locations of the h
 
 setwd("..")
 
-homicide_data <- read_csv("data/homicide-data.csv")
+homicides <- read_csv("data/homicide-data.csv")
+
+library(tidyverse)
+library(sf)
+library(tigris)
+
+baltimore <- homicides %>%
+  filter(city == "Baltimore", state == "MD") %>%
+  mutate(status = if_else(disposition == "Closed by arrest",
+      "Solved", "Unsolved"),
+    race_group = fct_lump_n(victim_race, n = 3))
+
+
 
 ```
