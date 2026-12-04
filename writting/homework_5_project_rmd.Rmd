@@ -46,7 +46,13 @@ scale_color_manual(values = c("Black" = "#4477AA","White" = "#EE7733", "Hispanic
 labs(title = "Spatial Distribution of Homicides in Baltimore, MD",
 subtitle = "Homicides by case disposition and victim race",
 color = "Victim race",
-caption = "Sources: Homicide dataset and U.S. Census Bureau") 
+caption = "Sources: Homicide dataset and U.S. Census Bureau") +
+theme_minimal() +
+theme(axis.title = element_blank(),
+axis.text = element_blank(),
+axis.ticks = element_blank(),
+panel.grid = element_blank(),
+legend.position = "bottom")
 
 baltimore_map
 
