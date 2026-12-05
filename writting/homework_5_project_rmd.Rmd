@@ -56,4 +56,10 @@ legend.position = "bottom")
 
 baltimore_map
 
+baltimore %>%
+  count(status)
+
+baltimore %>%
+  count(race_group, sort = TRUE)
+
 ```
